@@ -38,6 +38,131 @@
           <h3>Data Science</h3>
           <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Amet luctus venenatis lectus magna fringilla urna porttitor. Nec dui nunc mattis enim ut tellus elementum sagittis. Nullam non nisi est sit amet facilisis. Felis bibendum ut tristique et egestas. </p>
         </div>
+        <div class="skill-row">
+          <img class="img" src="mountain.png" alt="Health Tracking">
+          <h3>Health & Wellness Tracker</h3>
+          <p>Track your menstrual cycle, sleep patterns, and nutrition habits with beautiful visualizations and insights. Take control of your health journey with personalized predictions and reminders.</p>
+          <a class="btn health-tracker-btn" href="#health-tracker">Open Health Tracker</a>
+        </div>
+      </div>
+      <hr>
+      <!-- Health Tracker Section -->
+      <div id="health-tracker" class="health-tracker-section">
+        <h2>Health & Wellness Tracker</h2>
+        <div class="tracker-nav">
+          <button class="tracker-btn active" onclick="showTracker('period')">🌸 Period Tracker</button>
+          <button class="tracker-btn" onclick="showTracker('sleep')">😴 Sleep Logger</button>
+          <button class="tracker-btn" onclick="showTracker('food')">🍎 Food Tracker</button>
+          <button class="tracker-btn" onclick="showTracker('analytics')">📊 Analytics</button>
+        </div>
+
+        <!-- Period Tracker -->
+        <div id="period-tracker" class="tracker-content active">
+          <h3>Menstrual Cycle Tracker</h3>
+          <div class="period-calendar">
+            <div class="cycle-info">
+              <div class="info-card">
+                <h4>Next Period</h4>
+                <p id="next-period-date">Calculate your cycle</p>
+              </div>
+              <div class="info-card">
+                <h4>Cycle Length</h4>
+                <p id="cycle-length">28 days</p>
+              </div>
+              <div class="info-card">
+                <h4>Period Length</h4>
+                <p id="period-length">5 days</p>
+              </div>
+            </div>
+            <div class="period-controls">
+              <div class="period-input-group">
+                <label for="period-start-date">Period Start Date:</label>
+                <input type="date" id="period-start-date" class="time-input">
+                <label for="period-end-date">Period End Date:</label>
+                <input type="date" id="period-end-date" class="time-input">
+                <button class="btn pink-btn" onclick="logPeriodCycle()">Log Complete Cycle</button>
+              </div>
+              <div class="quick-actions">
+                <button class="btn pink-btn" onclick="logPeriodStart()">Quick: Start Today</button>
+                <button class="btn pink-btn" onclick="logPeriodEnd()">Quick: End Today</button>
+              </div>
+            </div>
+            <div id="period-history" class="history-section"></div>
+            <div class="clear-section">
+              <button class="btn clear-btn" onclick="clearAllPeriods()">🗑️ Clear All Periods</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sleep Tracker -->
+        <div id="sleep-tracker" class="tracker-content">
+          <h3>Sleep Habit Logger</h3>
+          <div class="sleep-logger">
+            <div class="sleep-input">
+              <label>Bedtime:</label>
+              <input type="time" id="bedtime" class="time-input">
+              <label>Wake Time:</label>
+              <input type="time" id="waketime" class="time-input">
+              <label>Sleep Quality (1-10):</label>
+              <input type="range" id="sleep-quality" min="1" max="10" value="7" class="quality-slider">
+              <span id="quality-value">7</span>
+              <button class="btn blue-btn" onclick="logSleep()">Log Sleep</button>
+            </div>
+            <div id="sleep-history" class="history-section"></div>
+            <div class="clear-section">
+              <button class="btn clear-btn" onclick="clearAllSleep()">🗑️ Clear All Sleep Data</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Food Tracker -->
+        <div id="food-tracker" class="tracker-content">
+          <h3>Food Habit Logger</h3>
+          <div class="food-logger">
+            <div class="meal-input">
+              <select id="meal-type" class="meal-select">
+                <option value="breakfast">🌅 Breakfast</option>
+                <option value="lunch">🌞 Lunch</option>
+                <option value="dinner">🌙 Dinner</option>
+                <option value="snack">🥨 Snack</option>
+              </select>
+              <input type="text" id="food-description" placeholder="What did you eat?" class="food-input">
+              <input type="number" id="calories" placeholder="Calories (optional)" class="calorie-input">
+              <button class="btn green-btn" onclick="logFood()">Log Meal</button>
+            </div>
+            <div id="food-history" class="history-section"></div>
+            <div class="clear-section">
+              <button class="btn clear-btn" onclick="clearAllFood()">🗑️ Clear All Food Data</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytics Dashboard -->
+        <div id="analytics-tracker" class="tracker-content">
+          <h3>Health Analytics</h3>
+          <div class="demo-controls" style="text-align: center; margin-bottom: 2rem;">
+            <button class="btn" onclick="loadDemoData()" style="background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%); border: none; margin-right: 1rem;">
+              📊 Load Demo Data (For Testing)
+            </button>
+            <button class="btn clear-btn" onclick="clearAllData()">
+              🗑️ Clear All Data
+            </button>
+          </div>
+          <div class="analytics-dashboard">
+            <div class="chart-container">
+              <h4>Weekly Sleep Average</h4>
+              <div id="sleep-chart" class="chart"></div>
+            </div>
+            <div class="chart-container">
+              <h4>Daily Calorie Intake</h4>
+              <div id="calorie-chart" class="chart"></div>
+            </div>
+            <div class="chart-container">
+              <h4>Cycle Insights</h4>
+              <div id="period-insights" class="insights"></div>
+            </div>
+          </div>
+        </div>
       </div>
       <hr>
       <div class="contact-me">
@@ -54,6 +179,611 @@
       <a  href="https://www.appbrewery.co/">Website</a>
       <p class="footer">© 2020 Sadhvee Shinde.</p>
     </div>
+
+    <script>
+      // Health Tracker JavaScript
+      
+      // Data storage using localStorage
+      function saveData(key, data) {
+        localStorage.setItem(key, JSON.stringify(data));
+      }
+      
+      function loadData(key) {
+        const data = localStorage.getItem(key);
+        return data ? JSON.parse(data) : [];
+      }
+      
+      // Tab switching functionality
+      function showTracker(trackerType) {
+        // Hide all tracker contents
+        const contents = document.querySelectorAll('.tracker-content');
+        contents.forEach(content => content.classList.remove('active'));
+        
+        // Remove active class from all buttons
+        const buttons = document.querySelectorAll('.tracker-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+        
+        // Show selected tracker
+        document.getElementById(trackerType + '-tracker').classList.add('active');
+        event.target.classList.add('active');
+        
+        // Update analytics if analytics tab is selected
+        if (trackerType === 'analytics') {
+          updateAllAnalytics();
+        }
+      }
+      
+      // Period Tracker Functions
+      function logPeriodCycle() {
+        const startDate = document.getElementById('period-start-date').value;
+        const endDate = document.getElementById('period-end-date').value;
+        
+        if (!startDate || !endDate) {
+          alert('Please select both start and end dates for your period.');
+          return;
+        }
+        
+        if (new Date(startDate) > new Date(endDate)) {
+          alert('Start date cannot be after end date.');
+          return;
+        }
+        
+        const periods = loadData('periods');
+        periods.push({
+          startDate: startDate,
+          endDate: endDate,
+          id: Date.now()
+        });
+        
+        saveData('periods', periods);
+        updatePeriodInfo();
+        showPeriodHistory();
+        updatePeriodInsights(); // Update analytics
+        
+        // Clear inputs
+        document.getElementById('period-start-date').value = '';
+        document.getElementById('period-end-date').value = '';
+        
+        alert('Period cycle logged successfully! 🌸\nCheck the Analytics tab to see updated insights!');
+      }
+      
+      function logPeriodStart() {
+        const today = new Date().toISOString().split('T')[0];
+        const periods = loadData('periods');
+        
+        // Check if period is already logged for today
+        const existingPeriod = periods.find(p => p.startDate === today && !p.endDate);
+        if (existingPeriod) {
+          alert('Period start already logged for today!');
+          return;
+        }
+        
+        periods.push({
+          startDate: today,
+          endDate: null,
+          id: Date.now()
+        });
+        
+        saveData('periods', periods);
+        updatePeriodInfo();
+        showPeriodHistory();
+        updatePeriodInsights(); // Update analytics
+        alert('Period start logged for today! 🌸\nRemember to log the end date when your period ends.');
+      }
+      
+      function logPeriodEnd() {
+        const today = new Date().toISOString().split('T')[0];
+        const periods = loadData('periods');
+        
+        // Find the most recent period without an end date
+        const currentPeriod = periods.find(p => !p.endDate);
+        if (!currentPeriod) {
+          alert('No active period found. Please log period start first.');
+          return;
+        }
+        
+        currentPeriod.endDate = today;
+        saveData('periods', periods);
+        updatePeriodInfo();
+        showPeriodHistory();
+        updatePeriodInsights(); // Update analytics
+        alert('Period end logged successfully! 💕');
+      }
+      
+      function updatePeriodInfo() {
+        const periods = loadData('periods').filter(p => p.endDate);
+        if (periods.length === 0) {
+          document.getElementById('next-period-date').textContent = 'Log your first cycle';
+          return;
+        }
+        
+        // Calculate average cycle length
+        let totalCycleDays = 0;
+        let cycleCount = 0;
+        
+        for (let i = 1; i < periods.length; i++) {
+          const prevStart = new Date(periods[i-1].startDate);
+          const currentStart = new Date(periods[i].startDate);
+          const cycleDays = Math.floor((currentStart - prevStart) / (1000 * 60 * 60 * 24));
+          totalCycleDays += cycleDays;
+          cycleCount++;
+        }
+        
+        const avgCycleLength = cycleCount > 0 ? Math.round(totalCycleDays / cycleCount) : 28;
+        document.getElementById('cycle-length').textContent = avgCycleLength + ' days';
+        
+        // Calculate average period length
+        let totalPeriodDays = 0;
+        periods.forEach(period => {
+          const start = new Date(period.startDate);
+          const end = new Date(period.endDate);
+          const periodDays = Math.floor((end - start) / (1000 * 60 * 60 * 24)) + 1;
+          totalPeriodDays += periodDays;
+        });
+        
+        const avgPeriodLength = Math.round(totalPeriodDays / periods.length);
+        document.getElementById('period-length').textContent = avgPeriodLength + ' days';
+        
+        // Predict next period
+        const lastPeriod = periods[periods.length - 1];
+        const lastStart = new Date(lastPeriod.startDate);
+        const nextPeriodDate = new Date(lastStart.getTime() + (avgCycleLength * 24 * 60 * 60 * 1000));
+        document.getElementById('next-period-date').textContent = nextPeriodDate.toLocaleDateString();
+      }
+      
+      function showPeriodHistory() {
+        const periods = loadData('periods');
+        const historyDiv = document.getElementById('period-history');
+        
+        if (periods.length === 0) {
+          historyDiv.innerHTML = '<p>No period data logged yet.</p>';
+          return;
+        }
+        
+        let historyHTML = '<h4>Recent Periods</h4>';
+        periods.slice(-5).reverse().forEach(period => {
+          const startDate = new Date(period.startDate).toLocaleDateString();
+          const endDate = period.endDate ? new Date(period.endDate).toLocaleDateString() : 'Ongoing';
+          historyHTML += `<div class="history-item">
+            <span>🌸 ${startDate} - ${endDate}</span>
+            <button class="delete-btn" onclick="deletePeriod(${period.id})">❌</button>
+          </div>`;
+        });
+        
+        historyDiv.innerHTML = historyHTML;
+      }
+      
+      // Sleep Tracker Functions
+      function logSleep() {
+        const bedtime = document.getElementById('bedtime').value;
+        const waketime = document.getElementById('waketime').value;
+        const quality = document.getElementById('sleep-quality').value;
+        
+        if (!bedtime || !waketime) {
+          alert('Please enter both bedtime and wake time.');
+          return;
+        }
+        
+        // Calculate sleep duration
+        const bedDate = new Date(`2000-01-01 ${bedtime}`);
+        let wakeDate = new Date(`2000-01-01 ${waketime}`);
+        
+        // Handle overnight sleep
+        if (wakeDate <= bedDate) {
+          wakeDate.setDate(wakeDate.getDate() + 1);
+        }
+        
+        const duration = (wakeDate - bedDate) / (1000 * 60 * 60);
+        
+        const sleepData = loadData('sleep');
+        sleepData.push({
+          date: new Date().toISOString().split('T')[0],
+          bedtime: bedtime,
+          waketime: waketime,
+          duration: duration.toFixed(1),
+          quality: parseInt(quality),
+          id: Date.now()
+        });
+        
+        saveData('sleep', sleepData);
+        showSleepHistory();
+        updateSleepAnalytics(); // Update analytics
+        
+        // Clear inputs
+        document.getElementById('bedtime').value = '';
+        document.getElementById('waketime').value = '';
+        document.getElementById('sleep-quality').value = 7;
+        document.getElementById('quality-value').textContent = '7';
+        
+        alert(`Sleep logged! Duration: ${duration.toFixed(1)} hours 😴\nCheck Analytics for updated sleep insights!`);
+      }
+      
+      function showSleepHistory() {
+        const sleepData = loadData('sleep');
+        const historyDiv = document.getElementById('sleep-history');
+        
+        if (sleepData.length === 0) {
+          historyDiv.innerHTML = '<p>No sleep data logged yet.</p>';
+          return;
+        }
+        
+        let historyHTML = '<h4>Recent Sleep Log</h4>';
+        sleepData.slice(-7).reverse().forEach(sleep => {
+          const date = new Date(sleep.date).toLocaleDateString();
+          historyHTML += `<div class="history-item">
+            <span>😴 ${date}: ${sleep.duration}h, Quality: ${sleep.quality}/10</span>
+            <button class="delete-btn" onclick="deleteSleep(${sleep.id})">❌</button>
+          </div>`;
+        });
+        
+        historyDiv.innerHTML = historyHTML;
+      }
+      
+      // Food Tracker Functions
+      function logFood() {
+        const mealType = document.getElementById('meal-type').value;
+        const description = document.getElementById('food-description').value.trim();
+        const calories = document.getElementById('calories').value;
+        
+        if (!description) {
+          alert('Please enter food description.');
+          return;
+        }
+        
+        const foodData = loadData('food');
+        foodData.push({
+          date: new Date().toISOString().split('T')[0],
+          time: new Date().toLocaleTimeString(),
+          mealType: mealType,
+          description: description,
+          calories: calories ? parseInt(calories) : null,
+          id: Date.now()
+        });
+        
+        saveData('food', foodData);
+        showFoodHistory();
+        updateCalorieAnalytics(); // Update analytics
+        
+        // Clear inputs
+        document.getElementById('food-description').value = '';
+        document.getElementById('calories').value = '';
+        
+        alert('Meal logged successfully! 🍎\nAnalytics updated with your nutrition data!');
+      }
+      
+      function showFoodHistory() {
+        const foodData = loadData('food');
+        const historyDiv = document.getElementById('food-history');
+        
+        if (foodData.length === 0) {
+          historyDiv.innerHTML = '<p>No food data logged yet.</p>';
+          return;
+        }
+        
+        let historyHTML = '<h4>Today\'s Meals</h4>';
+        const today = new Date().toISOString().split('T')[0];
+        const todayMeals = foodData.filter(food => food.date === today);
+        
+        if (todayMeals.length === 0) {
+          historyHTML += '<p>No meals logged today.</p>';
+        } else {
+          todayMeals.forEach(food => {
+            const calorieText = food.calories ? ` (${food.calories} cal)` : '';
+            historyHTML += `<div class="history-item">
+              <span>${getMealEmoji(food.mealType)} ${food.description}${calorieText}</span>
+              <button class="delete-btn" onclick="deleteFood(${food.id})">❌</button>
+            </div>`;
+          });
+        }
+        
+        historyDiv.innerHTML = historyHTML;
+      }
+      
+      function getMealEmoji(mealType) {
+        const emojis = {
+          breakfast: '🌅',
+          lunch: '🌞',
+          dinner: '🌙',
+          snack: '🥨'
+        };
+        return emojis[mealType] || '🍽️';
+      }
+      
+      // Analytics Functions
+      function updateAllAnalytics() {
+        updateSleepAnalytics();
+        updateCalorieAnalytics();
+        updatePeriodInsights();
+      }
+      
+      function updateSleepAnalytics() {
+        const sleepData = loadData('sleep');
+        const chartDiv = document.getElementById('sleep-chart');
+        
+        if (sleepData.length === 0) {
+          chartDiv.innerHTML = '<p>No sleep data available. Log some sleep data first! 😴</p>';
+          return;
+        }
+        
+        // Get last 7 days of sleep data
+        const last7Days = sleepData.slice(-7);
+        const avgSleep = last7Days.reduce((sum, sleep) => sum + parseFloat(sleep.duration), 0) / last7Days.length;
+        const bestQuality = Math.max(...last7Days.map(s => s.quality));
+        const avgQuality = last7Days.reduce((sum, sleep) => sum + sleep.quality, 0) / last7Days.length;
+        
+        chartDiv.innerHTML = `
+          <div class="stat-card">
+            <h5>7-Day Average</h5>
+            <p class="stat-number">${avgSleep.toFixed(1)} hours</p>
+          </div>
+          <div class="stat-card">
+            <h5>Best Sleep Quality</h5>
+            <p class="stat-number">${bestQuality}/10</p>
+          </div>
+          <div class="stat-card">
+            <h5>Average Quality</h5>
+            <p class="stat-number">${avgQuality.toFixed(1)}/10</p>
+          </div>
+          <div class="stat-card">
+            <h5>Total Sleep Logs</h5>
+            <p class="stat-number">${sleepData.length}</p>
+          </div>
+        `;
+      }
+      
+      function updateCalorieAnalytics() {
+        const foodData = loadData('food');
+        const chartDiv = document.getElementById('calorie-chart');
+        
+        if (foodData.length === 0) {
+          chartDiv.innerHTML = '<p>No food data available. Log some meals first! 🍎</p>';
+          return;
+        }
+        
+        const today = new Date().toISOString().split('T')[0];
+        const todayMeals = foodData.filter(food => food.date === today && food.calories);
+        const allMealsToday = foodData.filter(food => food.date === today);
+        
+        // Calculate weekly average calories
+        const last7Days = [];
+        for (let i = 6; i >= 0; i--) {
+          const date = new Date();
+          date.setDate(date.getDate() - i);
+          const dateStr = date.toISOString().split('T')[0];
+          const dayMeals = foodData.filter(food => food.date === dateStr && food.calories);
+          const dayCalories = dayMeals.reduce((sum, meal) => sum + meal.calories, 0);
+          last7Days.push(dayCalories);
+        }
+        
+        const weeklyAvg = last7Days.reduce((sum, cal) => sum + cal, 0) / 7;
+        const todayCalories = todayMeals.reduce((sum, meal) => sum + meal.calories, 0);
+        
+        chartDiv.innerHTML = `
+          <div class="stat-card">
+            <h5>Today's Total</h5>
+            <p class="stat-number">${todayCalories} cal</p>
+          </div>
+          <div class="stat-card">
+            <h5>Meals Today</h5>
+            <p class="stat-number">${allMealsToday.length} meals</p>
+          </div>
+          <div class="stat-card">
+            <h5>Weekly Average</h5>
+            <p class="stat-number">${weeklyAvg.toFixed(0)} cal/day</p>
+          </div>
+          <div class="stat-card">
+            <h5>Total Meals Logged</h5>
+            <p class="stat-number">${foodData.length}</p>
+          </div>
+        `;
+      }
+      
+      function updatePeriodInsights() {
+        const periods = loadData('periods').filter(p => p.endDate);
+        const insightsDiv = document.getElementById('period-insights');
+        
+        if (periods.length === 0) {
+          insightsDiv.innerHTML = '<p>No complete cycle data available. Log your periods first! 🌸</p>';
+          return;
+        }
+        
+        // Calculate cycle regularity
+        let cycleVariations = [];
+        for (let i = 1; i < periods.length; i++) {
+          const prevStart = new Date(periods[i-1].startDate);
+          const currentStart = new Date(periods[i].startDate);
+          const cycleDays = Math.floor((currentStart - prevStart) / (1000 * 60 * 60 * 24));
+          cycleVariations.push(cycleDays);
+        }
+        
+        const avgCycle = cycleVariations.length > 0 ? 
+          cycleVariations.reduce((sum, days) => sum + days, 0) / cycleVariations.length : 28;
+        
+        // Calculate period length average
+        const avgPeriodLength = periods.reduce((sum, period) => {
+          const start = new Date(period.startDate);
+          const end = new Date(period.endDate);
+          return sum + Math.floor((end - start) / (1000 * 60 * 60 * 24)) + 1;
+        }, 0) / periods.length;
+        
+        // Determine health score based on regularity
+        const cycleRegularity = cycleVariations.length > 0 ? 
+          Math.max(0, 10 - Math.abs(28 - avgCycle)) : 8;
+        
+        let healthStatus = 'Excellent 💕';
+        if (cycleRegularity < 6) healthStatus = 'Needs Attention 💛';
+        else if (cycleRegularity < 8) healthStatus = 'Good 💚';
+        
+        insightsDiv.innerHTML = `
+          <div class="stat-card">
+            <h5>Cycles Tracked</h5>
+            <p class="stat-number">${periods.length}</p>
+          </div>
+          <div class="stat-card">
+            <h5>Average Cycle</h5>
+            <p class="stat-number">${avgCycle.toFixed(0)} days</p>
+          </div>
+          <div class="stat-card">
+            <h5>Average Period</h5>
+            <p class="stat-number">${avgPeriodLength.toFixed(0)} days</p>
+          </div>
+          <div class="stat-card">
+            <h5>Health Status</h5>
+            <p class="stat-number">${healthStatus}</p>
+          </div>
+        `;
+      }
+      
+      // Clear and Delete Functions
+      function deletePeriod(id) {
+        if (confirm('Are you sure you want to delete this period entry?')) {
+          let periods = loadData('periods');
+          periods = periods.filter(period => period.id !== id);
+          saveData('periods', periods);
+          updatePeriodInfo();
+          showPeriodHistory();
+          updatePeriodInsights();
+          alert('Period entry deleted successfully! 🌸');
+        }
+      }
+      
+      function clearAllPeriods() {
+        if (confirm('Are you sure you want to clear ALL period data? This cannot be undone!')) {
+          saveData('periods', []);
+          updatePeriodInfo();
+          showPeriodHistory();
+          updatePeriodInsights();
+          alert('All period data cleared! 🗑️');
+        }
+      }
+      
+      function deleteSleep(id) {
+        if (confirm('Are you sure you want to delete this sleep entry?')) {
+          let sleepData = loadData('sleep');
+          sleepData = sleepData.filter(sleep => sleep.id !== id);
+          saveData('sleep', sleepData);
+          showSleepHistory();
+          updateSleepAnalytics();
+          alert('Sleep entry deleted successfully! 😴');
+        }
+      }
+      
+      function clearAllSleep() {
+        if (confirm('Are you sure you want to clear ALL sleep data? This cannot be undone!')) {
+          saveData('sleep', []);
+          showSleepHistory();
+          updateSleepAnalytics();
+          alert('All sleep data cleared! 🗑️');
+        }
+      }
+      
+      function deleteFood(id) {
+        if (confirm('Are you sure you want to delete this meal entry?')) {
+          let foodData = loadData('food');
+          foodData = foodData.filter(food => food.id !== id);
+          saveData('food', foodData);
+          showFoodHistory();
+          updateCalorieAnalytics();
+          alert('Meal entry deleted successfully! 🍎');
+        }
+      }
+      
+      function clearAllFood() {
+        if (confirm('Are you sure you want to clear ALL food data? This cannot be undone!')) {
+          saveData('food', []);
+          showFoodHistory();
+          updateCalorieAnalytics();
+          alert('All food data cleared! 🗑️');
+        }
+      }
+      
+      function clearAllData() {
+        if (confirm('Are you sure you want to clear ALL health tracker data? This includes periods, sleep, and food data. This cannot be undone!')) {
+          saveData('periods', []);
+          saveData('sleep', []);
+          saveData('food', []);
+          
+          // Update all displays
+          updatePeriodInfo();
+          showPeriodHistory();
+          showSleepHistory();
+          showFoodHistory();
+          updateAllAnalytics();
+          
+          alert('All health tracker data cleared! 🗑️');
+        }
+      }
+      
+      // Demo Data Function for Testing
+      function loadDemoData() {
+        // Sample period data
+        const samplePeriods = [
+          { startDate: '2025-08-15', endDate: '2025-08-20', id: 1 },
+          { startDate: '2025-09-12', endDate: '2025-09-17', id: 2 }
+        ];
+        
+        // Sample sleep data
+        const sampleSleep = [
+          { date: '2025-09-10', bedtime: '23:00', waketime: '07:00', duration: '8.0', quality: 8, id: 1 },
+          { date: '2025-09-11', bedtime: '23:30', waketime: '07:30', duration: '8.0', quality: 7, id: 2 },
+          { date: '2025-09-12', bedtime: '22:45', waketime: '06:45', duration: '8.0', quality: 9, id: 3 },
+          { date: '2025-09-13', bedtime: '00:00', waketime: '08:00', duration: '8.0', quality: 6, id: 4 }
+        ];
+        
+        // Sample food data
+        const today = new Date().toISOString().split('T')[0];
+        const sampleFood = [
+          { date: today, time: '08:00', mealType: 'breakfast', description: 'Oatmeal with berries', calories: 320, id: 1 },
+          { date: today, time: '12:30', mealType: 'lunch', description: 'Quinoa salad with chicken', calories: 450, id: 2 },
+          { date: today, time: '15:00', mealType: 'snack', description: 'Greek yogurt', calories: 150, id: 3 },
+          { date: today, time: '19:00', mealType: 'dinner', description: 'Grilled salmon with vegetables', calories: 380, id: 4 }
+        ];
+        
+        // Save demo data
+        saveData('periods', samplePeriods);
+        saveData('sleep', sampleSleep);
+        saveData('food', sampleFood);
+        
+        // Update all displays
+        updatePeriodInfo();
+        showPeriodHistory();
+        showSleepHistory();
+        showFoodHistory();
+        updateAllAnalytics();
+        
+        alert('Demo data loaded! 🎉\nYou can now see how the analytics work. Try switching between different tracker tabs to see the data.');
+      }
+      
+      // Quality slider update
+      document.addEventListener('DOMContentLoaded', function() {
+        const qualitySlider = document.getElementById('sleep-quality');
+        const qualityValue = document.getElementById('quality-value');
+        
+        if (qualitySlider && qualityValue) {
+          qualitySlider.addEventListener('input', function() {
+            qualityValue.textContent = this.value;
+          });
+        }
+        
+        // Initialize data on page load
+        updatePeriodInfo();
+        showPeriodHistory();
+        showSleepHistory();
+        showFoodHistory();
+        updateAllAnalytics();
+        
+        // Smooth scrolling for health tracker link
+        const healthTrackerBtn = document.querySelector('.health-tracker-btn');
+        if (healthTrackerBtn) {
+          healthTrackerBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('health-tracker').scrollIntoView({
+              behavior: 'smooth'
+            });
+          });
+        }
+      });
+    </script>
 
   </body>
 </html>
